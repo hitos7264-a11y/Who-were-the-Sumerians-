@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9c3124">
+<title>訂正ファクトチェック | シュメール人とは</title>
+<meta name="description" content="既存テキストに含まれていた事実誤認を、信頼できる情報源に基づいて逐次訂正した完全リスト。ジョージ・スミスの職業、粘土板数、フンババを任命した神、など全8項目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* 訂正ページ専用スタイル */
+  .correction-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    margin-bottom: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-sm);
+  }
+  .correction-card__head {
+    padding: 18px 18px 14px;
+    background: linear-gradient(135deg, #fff7eb, #fdecd3);
+    border-bottom: 1px dashed var(--ruby-400);
+  }
+  .correction-card__num {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 11px;
+    background: var(--ruby-400);
+    color: #fff;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .correction-card__topic {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--clay-900);
+    line-height: 1.5;
+  }
+  .correction-card__source {
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    margin-top: 6px;
+  }
+  .correction-card__body {
+    padding: 18px;
+  }
+  .corr-block {
+    margin-bottom: 16px;
+  }
+  .corr-block:last-child { margin-bottom: 0; }
+  .corr-block__label {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .corr-block--wrong .corr-block__label {
+    background: #fde5e1;
+    color: var(--ruby-500);
+  }
+  .corr-block--right .corr-block__label {
+    background: #dfe9d3;
+    color: #4a6522;
+  }
+  .corr-block--note .corr-block__label {
+    background: var(--clay-100);
+    color: var(--clay-700);
+  }
+  .corr-block__text {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--fg);
+  }
+  .corr-block--wrong .corr-block__text {
+    color: var(--ruby-500);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(156, 49, 36, 0.4);
+  }
+  .corr-block--right .corr-block__text b {
+    color: #4a6522;
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header" id="appHeader">
+  <div class="app-header__inner">
+    <a href="index.html" class="brand"><span class="brand__mark">𒀭</span><span><span>シュメール人とは</span><span class="brand__title-sub">FACT-CHECK</span></span></a>
+    <button class="menu-btn" data-drawer-open aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer-backdrop" data-drawer-close></div>
+<nav class="drawer">
+  <div class="drawer__head"><div class="drawer__title">目次 / Contents</div><button class="drawer__close" data-drawer-close aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button></div>
+  <div class="drawer__nav">
+    <a class="drawer__link" href="index.html"><span class="ch">HOME</span>トップ</a>
+    <div class="drawer__section-title">本編 CHAPTERS</div>
+    <a class="drawer__link" href="chapter1.html"><span class="ch">Ⅰ</span>忘れられた文明の再発見</a>
+    <a class="drawer__link" href="chapter2.html"><span class="ch">Ⅱ</span>神話・文学と最初の作家</a>
+    <a class="drawer__link" href="chapter3.html"><span class="ch">Ⅲ</span>数・星・法の革命</a>
+    <a class="drawer__link" href="chapter4.html"><span class="ch">Ⅳ</span>都市・交易・言語の深層</a>
+    <a class="drawer__link" href="chapter5.html"><span class="ch">Ⅴ</span>衣・食・住と女性</a>
+    <a class="drawer__link" href="chapter6.html"><span class="ch">Ⅵ</span>医術と身体観</a>
+    <a class="drawer__link" href="chapter7.html"><span class="ch">Ⅶ</span>音楽と文明の終焉</a>
+    <a class="drawer__link" href="chapter8.html"><span class="ch">Ⅷ</span>ギルガメシュ叙事詩</a>
+    <div class="drawer__section-title">リファレンス</div>
+    <a class="drawer__link" href="gods.html"><span class="ch">神</span>神々図鑑</a>
+    <a class="drawer__link" href="timeline.html"><span class="ch">年</span>シュメール年表</a>
+    <a class="drawer__link" href="glossary.html"><span class="ch">用</span>用語集</a>
+    <div class="drawer__section-title">編集方針</div>
+    <a class="drawer__link is-correction" href="corrections.html"><span class="ch">訂</span>訂正ファクトチェック</a>
+    <a class="drawer__link" href="about.html"><span class="ch">?</span>このサイトについて</a>
+  </div>
+</nav>
+
+<section class="chapter-header" style="background:linear-gradient(135deg,#6a2015,#3d1008);">
+  <div class="chapter-header__inner">
+    <div class="chapter-header__num">EDITORIAL · FACT-CHECK</div>
+    <h1 class="chapter-header__title">訂正<br>ファクトチェック</h1>
+    <p class="chapter-header__subtitle">既存テキストに含まれていた事実誤認を、すべて訂正された正しい情報へ。これが本サイト編集の<em>最優先情報源</em>です。</p>
+  </div>
+</section>
+
+<article class="article">
+  <div class="container">
+
+    <p class="article__lead" style="border-left-color:var(--ruby-400);">
+      本サイトは、一連の既存テキスト(シュメール人・補論Ⅱ・ギルガメシュ叙事詩Ⅱ)を原典として参照していますが、それらには<strong>事実誤認が複数含まれて</strong>いました。<br><br>
+      本ページでは、それらを信頼できる情報源(大英博物館Ashurbanipal Library Projectの公式記録、オックスフォード大学出版局、アンドリュー・ジョージ校訂の標準バビロニア版、Wikipedia「Library of Ashurbanipal」の分類、ほか学術的出典)に基づいてすべて訂正します。<br><br>
+      <strong>本サイトの本文は、以下の訂正後の正しい情報で書かれています。</strong>
+    </p>
+
+    <h2 style="border:none;padding:0;color:var(--ruby-500);">📋 訂正一覧</h2>
+
+    <!-- #1 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 01</span>
+        <div class="correction-card__topic">ジョージ・スミスの職業</div>
+        <div class="correction-card__source">出典: 人物伝記の定説</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">ジョージ・スミスは「紙幣印刷工」だった。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">正しくは<b>「紙幣彫版工(bank-note engraver)」</b>。彼は14歳でブラッドベリー・エヴァンズ社に徒弟入りし、紙幣を彫る<b>彫版(エングレーヴィング)</b>の技術を身につけた<b>職人</b>であり、「印刷工」ではない。</div>
+        </div>
+        <div class="corr-block corr-block--note">
+          <span class="corr-block__label">✎ 注</span>
+          <div class="corr-block__text">この緻密な彫版の仕事で培った観察力と忍耐力が、のちの楔形文字解読に活かされた、というのが定説。<em>「印刷の機械を動かす人」と「金属に線を彫る人」では、求められる技能がまったく違う</em>ため、この訂正は人物像の根本に関わる。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #2 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 02</span>
+        <div class="correction-card__topic">ニネヴェ出土粘土板の数</div>
+        <div class="correction-card__source">出典: 大英博物館 Ashurbanipal Library Project / Kuyunjik Collection 公式記録</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">ニネヴェのアッシュルバニパル王図書館跡から発見された粘土板断片の数は「およそ1万5千点」。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">正しくは<b>約3万点以上(一般に3万〜3万2千点)</b>。大英博物館および同館のAshurbanipal Library Project(Kuyunjik Collection)の公式記録では、ニネヴェから出土し大英博物館に収蔵されている楔形文字の粘土板・断片は<b>約3万2千点</b>とされている。</div>
+        </div>
+        <div class="corr-block corr-block--note">
+          <span class="corr-block__label">✎ 注</span>
+          <div class="corr-block__text">「1万5千点」はおよそ半分の<b>過小な数字</b>。本サイトのホーム画面・第1章・第8章すべてで、訂正後の「約3万〜3万2千点」を採用している。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #3 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 03</span>
+        <div class="correction-card__topic">フンババ(フワワ)を任命した神</div>
+        <div class="correction-card__source">出典: 標準バビロニア版 / シュメール語版『ギルガメシュ叙事詩』</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">太陽神シャマシュの命で、怪物フンババが杉の森を守っていた。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">フンババ(シュメール語フワワ)に「七つの恐怖(光輝/メラム)」を与えて杉の森の番人に任命したのは、<b>嵐と大気の主神エンリル</b>である。<br><br>
+          逆に<b>太陽神シャマシュは</b>、ギルガメシュとエンキドゥの遠征を支援し、フンババを討ち取るために<b>13の風を送って助ける側の神</b>として描かれる。</div>
+        </div>
+        <div class="corr-block corr-block--note">
+          <span class="corr-block__label">✎ 注</span>
+          <div class="corr-block__text">「太陽神シャマシュの命で……フンババが守っていた」という因果関係は<b>完全に逆</b>。叙事詩の基本構造を誤る重大な事実誤認。本サイト第2章・第8章ではこの因果関係を訂正済み。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #4 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 04</span>
+        <div class="correction-card__topic">レヤード/ラッサムの発掘の時系列</div>
+        <div class="correction-card__source">出典: 大英博物館 発掘史 / ニネヴェ発掘年表</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">レヤードが「比類なき宮殿」とアッシュルバニパル王の「北宮殿」を次々に発見した。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">
+            レヤードが発見したのは:<br>
+            ・<b>センナケリブ王の南西宮殿</b>(通称「比類なき宮殿」、1847年)<br>
+            ・<b>ニムルドのアッシュルナツィルパル2世の北西宮殿</b><br><br>
+            アッシュルバニパル王の「<b>北宮殿(ノース・パレス)</b>」を発見したのはレヤードではなく、<b>後任のホルムズド・ラッサム</b>で、発見は<b>1853年12月20日(夜)</b>。<br><br>
+            獅子狩りのレリーフで有名な部屋は、まさにアッシュルバニパル北宮殿の一室。
+          </div>
+        </div>
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤(年代)</span>
+          <div class="corr-block__text">ラッサムが北宮殿および獅子狩りレリーフの部屋を発見したのは1852年。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">正しくは<b>1853年(正確には1853年12月20日夜)</b>。<em>1852年ではない。</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #5 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 05</span>
+        <div class="correction-card__topic">楔形文字/シュメール語の最終記録</div>
+        <div class="correction-card__source">出典: ウルク出土天文日誌 / 天文年鑑 W22340a</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">楔形文字と二つの言語(シュメール語/アッカド語)は、紀元前1世紀を最後にメソポタミアの地から完全に姿を消した。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">現在確認されている楔形文字の最終記録は:<br>
+          ・ウルク出土の<b>天文日誌(西暦75年)</b><br>
+          ・<b>天文年鑑 W22340a(西暦79/80年)</b><br><br>
+          消滅したのは紀元前1世紀ではなく<b>紀元後(西暦)1世紀後半</b>。ローマ帝政期のウェスパシアヌス/ティトゥス帝の頃まで、楔形文字文化は神官の手で生き残っていた。</div>
+        </div>
+        <div class="corr-block corr-block--note">
+          <span class="corr-block__label">✎ 注</span>
+          <div class="corr-block__text"><em>実に100年以上の年代ずれ</em>。シュメール語が「いつまで書かれていたか」は、文明の連続性の議論にも直結する重要な事実。本サイト第1章・第4章・第7章すべてで訂正済み。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #6 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 06</span>
+        <div class="correction-card__topic">ジョージ・スミスのイラク遠征回数</div>
+        <div class="correction-card__source">出典: ジョージ・スミス伝記</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">その後もスミスは三度イラクへ渡ったが、1876年春の<b>四度目</b>の遠征中にシリアで客死した。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">スミスのイラク遠征は一般的に<b>計3回</b>とされる:<br>
+          ①1873年1月〜(デイリー・テレグラフ社派遣)<br>
+          ②1873年11月〜(大英博物館派遣)<br>
+          ③1876年3月〜(大英博物館派遣)<br><br>
+          1876年の遠征は「4度目」ではなく<b>「3度目」</b>。このときアレッポで客死。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #7 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 07</span>
+        <div class="correction-card__topic">アッシュルバニパル図書館の法務文書の数</div>
+        <div class="correction-card__source">出典: Wikipedia「Library of Ashurbanipal」分類 / バビロニア系粘土板分類</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">行政文書、外交書簡、貴族の請願書、法務文書(約6,000枚)を筆頭に……</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">アッシュルバニパル図書館の法律・行政文書(書簡・契約・行政文書の分類)は、バビロニア系の粘土板で<b>1,128点</b>とされる。「約6,000枚」というような規模ではない。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #8 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 08</span>
+        <div class="correction-card__topic">アンドリュー・ジョージ校訂版の頁数</div>
+        <div class="correction-card__source">出典: オックスフォード大学出版局 公式書誌情報</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">ロンドン大学SOAS校のアンドリュー・ジョージ教授による『バビロニア・ギルガメシュ叙事詩』(2003年、986pp., 2 vols.)。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">オックスフォード大学出版局公式情報では<b>2巻合計1,184ページ</b>(図版147点、地図14点を含む)。<br><br>
+          「986頁」は第1巻のみのページ数に相当すると思われ、2巻セット全体の頁数としては誤り。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #9 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 09</span>
+        <div class="correction-card__topic">シュメール王名表とギルガメシュの系譜</div>
+        <div class="correction-card__source">出典: シュメール王名表(Sumerian King List)</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">大洪水ののち、キシュ市の王権を倒してウルクに移ったのは<b>初代王エンメルカル</b>であり、続いてルガルバンダ、そしてドゥムジを経て、ギルガメシュが5代目(あるいは世代数え方により2代目)として即位した。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正(二重の訂正)</span>
+          <div class="corr-block__text">
+            <b>(1) 初代王はメシュキアンガシェル</b><br>
+            シュメール王名表では、キシュからウルクに王権が移ったあとの初代王は<b>メシュキアンガシェル</b>(太陽神ウトゥの息子、エンの位を兼ねた王)。エンメルカルはその息子=<b>2代目</b>の王として「ウルクを築いた王」と記される。<br><br>
+            <b>(2) 正しい順序:</b><br>
+            メシュキアンガシェル → エンメルカル → ルガルバンダ → ドゥムジ → ギルガメシュ<br>
+            = ギルガメシュは<b>5代目</b>。エンメルカル起点でも4代目。<br><br>
+            「世代数え方により2代目」という異なる数え方は王名表上<b>存在せず、典拠不明</b>。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #10 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 10</span>
+        <div class="correction-card__topic">二人の「ドゥムジ」の混同</div>
+        <div class="correction-card__source">出典: シュメール王名表 / 『ギルガメシュ叙事詩』第6書板</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">「ドゥムジ(Dumuzi、漁師の神)」</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">
+            シュメール王名表に登場する<b>「ドゥムジド漁師」</b>は、ウルク第一王朝の<b>伝説的な人間の王</b>(ク・アラ出身、在位100年)であって「神ではない」。<br><br>
+            神として有名な「ドゥムジ」は<b>羊飼いの神</b>(イナンナの夫、別人格)で、叙事詩第6書板でイシュタルがギルガメシュに語るのもこの羊飼いのドゥムジ。<br><br>
+            この<b>二者を取り違えてはならない</b>。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #11 -->
+    <div class="correction-card">
+      <div class="correction-card__head">
+        <span class="correction-card__num">CORRECTION · 11</span>
+        <div class="correction-card__topic">フンババに送られた「風」の数</div>
+        <div class="correction-card__source">出典: アンドリュー・ジョージ校訂標準バビロニア版 / スレイマニヤ断片 T.1447</div>
+      </div>
+      <div class="correction-card__body">
+        <div class="corr-block corr-block--wrong">
+          <span class="corr-block__label">× 誤</span>
+          <div class="corr-block__text">戦いのさなかに<b>八種類の風</b>を送ってフンババを足止めする。</div>
+        </div>
+        <div class="corr-block corr-block--right">
+          <span class="corr-block__label">◎ 正</span>
+          <div class="corr-block__text">標準バビロニア版(ニネヴェ版)第5書板では、シャマシュがフンババに差し向けるのは<b>13の風(十三の風)</b>。<br><br>
+          「8つの風」は古い翻訳やシナリオ依存で挙げられる数字で、アンドリュー・ジョージ校訂の標準版テキストおよび最新のスレイマニヤ断片(T.1447)による復元では<b>13が通説</b>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-ornate"><span class="sym">✦ ✦ ✦</span></div>
+
+    <h2 style="border:none;padding:0;">編集方針</h2>
+    <p>
+      本サイトでは、これら全11項目の訂正を、<strong>最優先の情報源</strong>として全本文に反映しています。
+    </p>
+    <p>
+      特に、<em>フンババを任命した神(エンリル)</em>、<em>粘土板数(約3万点)</em>、<em>ジョージ・スミスの職業(彫版工)</em>、<em>楔形文字の最終記録年(西暦79/80年)</em>、<em>北宮殿の発見者(ラッサム、1853年)</em>、<em>ウルク王名表の系譜(メシュキアンガシェル初代)</em> の6つは、<strong>従来の通俗書で頻出する典型的な誤り</strong>として、本文中に繰り返し訂正注記を挟んでいます。
+    </p>
+
+    <div class="infobox infobox--gold">
+      <span class="infobox__label">◆ POLICY</span>
+      <div class="infobox__title">訂正の優先順位について</div>
+      <div class="infobox__body">
+        <strong>既存テキストの記述</strong>と<strong>訂正レポートの記述</strong>が矛盾する場合、本サイトは<em>例外なく後者(訂正レポートの記述)を採用</em>しています。<br><br>
+        既存テキストは参考資料として尊重しますが、事実誤認が確認された箇所については、信頼できる情報源(博物館公式記録、校訂版学術出版物など)に依拠する訂正レポートを<strong>最終判断の根拠</strong>とします。
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chapter-nav">
+    <a class="chapter-nav__link" href="chapter8.html">
+      <div class="chapter-nav__dir">◁ PREV</div>
+      <div class="chapter-nav__title">ギルガメシュ叙事詩</div>
+    </a>
+    <a class="chapter-nav__link chapter-nav__link--right" href="about.html">
+      <div class="chapter-nav__dir">NEXT ▷</div>
+      <div class="chapter-nav__title">このサイトについて</div>
+    </a>
+  </div>
+</article>
+
+<footer class="app-footer">
+  <div class="app-footer__brand">𒀭 シュメール人とは</div>
+  <p class="app-footer__desc">人類最古の文明を、スマホで読む。</p>
+  <div class="app-footer__links">
+    <a href="index.html">HOME</a>
+    <a href="corrections.html">訂正</a>
+    <a href="glossary.html">用語集</a>
+  </div>
+  <div class="app-footer__copy"><span class="year">SUMER 3500 BCE — CE 2026</span></div>
+</footer>
+
+<button class="back-top" aria-label="上に戻る">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
